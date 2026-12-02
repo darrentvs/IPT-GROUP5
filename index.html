@@ -3,50 +3,81 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inventory Manager</title>
+  <title>Bean & Brew Coffee Shop</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
 <body>
-  <main class="login-screen">
-    <section class="login-card">
-      <h1>Inventory Manager</h1>
+  <main id="auth-screen" class="auth-screen">
+    <section class="auth-card">
+      <h1>Bean &amp; Brew</h1>
+      <p>Sign in or create an account.</p>
 
       <div class="auth-tabs">
-        <button id="show-signin" class="auth-tab active" type="button">
-          Sign in
-        </button>
-        <button id="show-signup" class="auth-tab" type="button">
-          Sign up
-        </button>
+        <button id="show-signin" class="auth-tab active" type="button">Sign in</button>
+        <button id="show-signup" class="auth-tab" type="button">Sign up</button>
       </div>
 
       <form id="signin-form" class="auth-form">
         <label for="signin-username">Username</label>
-        <input id="signin-username" autocomplete="username" required>
+        <input id="signin-username" name="username" autocomplete="username" required>
 
         <label for="signin-password">Password</label>
-        <input id="signin-password" type="password" autocomplete="current-password" required>
+        <input id="signin-password" name="password" type="password"
+          autocomplete="current-password" required>
 
-        <button class="button-primary" type="submit">Sign in</button>
+        <p id="signin-error" class="error" role="alert"></p>
+        <button class="primary-button" type="submit">Sign in</button>
       </form>
 
       <form id="signup-form" class="auth-form" hidden>
         <label for="signup-username">Username</label>
-        <input id="signup-username" minlength="3" autocomplete="username" required>
+        <input id="signup-username" name="username" minlength="3"
+          maxlength="30" autocomplete="username" required>
 
         <label for="signup-password">Password</label>
-        <input id="signup-password" type="password" minlength="8"
-          autocomplete="new-password" required>
+        <input id="signup-password" name="password" type="password"
+          minlength="8" autocomplete="new-password" required>
 
         <label for="confirm-password">Confirm password</label>
-        <input id="confirm-password" type="password" minlength="8"
-          autocomplete="new-password" required>
+        <input id="confirm-password" name="confirmPassword" type="password"
+          minlength="8" autocomplete="new-password" required>
 
-        <p id="signup-error" class="error-message"></p>
-        <button class="button-primary" type="submit">Create account</button>
+        <p id="signup-error" class="error" role="alert"></p>
+        <button class="primary-button" type="submit">Create account</button>
       </form>
     </section>
   </main>
+
+  <div id="app-screen" hidden>
+    <aside class="sidebar">
+      <h2 class="brand">☕ Bean &amp; Brew</h2>
+
+      <nav class="navigation" aria-label="Main navigation">
+        <button class="nav-button active" data-view="dashboard" type="button">Dashboard</button>
+        <button class="nav-button" data-view="pos" type="button">POS</button>
+        <button class="nav-button" data-view="inventory" type="button">Inventory</button>
+        <button class="nav-button" data-view="orders" type="button">Orders</button>
+        <button class="nav-button" data-view="sales" type="button">Sales &amp; Reports</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span id="current-user"></span>
+        <button id="logout-button" class="logout-button" type="button">Log out</button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">COFFEE SHOP OVERVIEW</p>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <span id="today-label" class="muted"></span>
+      </header>
+
+      <section id="view-container"></section>
+    </main>
+  </div>
 </body>
 </html>
